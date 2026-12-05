@@ -43,6 +43,14 @@ relationships. `powerbi/dim_date.pq` is the Power Query script for the date tabl
 load the four `data/powerbi/` tables and `dim_date`, then paste the TMDL file into TMDL view and
 Apply. `powerbi/theme.json` holds the colours. There is no `.pbix`, PDF export or screenshot in the repo yet.
 
+## Streamlit app
+`app.py` is an interactive web version of the dashboard (overview, areas, seasonality, pricing, hosts).
+It reads only `sql/results/`, so it runs without downloading the raw data:
+
+```bash
+streamlit run app.py
+```
+
 ## KPIs
 | KPI | Definition |
 |-----|------------|
@@ -61,9 +69,9 @@ Inside Airbnb occupancy model; our estimates match Inside Airbnb's own `estimate
 1. `01_download_data.py` downloads the raw files
 2. `notebooks/01_explore.ipynb` takes a first look and lists the data-quality issues
 3. `02_clean_data.py` cleans the data; every rule is in [`cleaning_log.md`](cleaning_log.md)
-4. `03_load_sqlite.py` + [`sql/`](sql/) run 11 analyses with CTEs and window functions; results are in `sql/results/`
+4. `03_load_sqlite.py` + [`sql/`](sql/) run 12 analyses with CTEs and window functions; results are in `sql/results/`
 5. `04_export_powerbi.py` writes model-ready tables to `data/powerbi/`
-6. `powerbi/` holds the model definition and theme for the 4-page dashboard
+6. `powerbi/` holds the model definition and theme for the 4-page dashboard; `app.py` is the Streamlit version
 7. [`recommendation.md`](recommendation.md) gives the answer and its limitations
 
 ## How to run

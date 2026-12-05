@@ -1,0 +1,18 @@
+city,area,listings,median_price,avg_occupancy,median_revenue
+Bologna,(all),3556,179.0,0.28,13835.0
+Bologna,Porto - Saragozza,1212,182.0,0.305,16470.0
+Bologna,Santo Stefano,1278,196.0,0.285,15594.0
+Bologna,Navile,419,155.0,0.278,12180.0
+Bologna,San Donato - San Vitale,371,151.0,0.223,8970.0
+Bologna,Borgo Panigale - Reno,173,143.0,0.238,8000.0
+Bologna,Savena,103,140.0,0.217,5928.0
+Sicily,(all),28434,115.0,0.162,4212.0
+Sicily,Palermo,7901,115.0,0.197,5376.0
+Sicily,Siracusa,4005,126.0,0.15,4650.0
+Sicily,Catania,4427,100.0,0.192,4455.0
+Sicily,Messina,3816,125.0,0.15,4124.0
+Sicily,Trapani,4455,116.0,0.129,3840.0
+Sicily,Ragusa,1785,124.0,0.105,3180.0
+Sicily,Agrigento,1689,101.0,0.136,2808.0
+Sicily,Enna,193,76.0,0.12,1872.0
+Sicily,Caltanissetta,163,87.0,0.078,1548.0

@@ -20,3 +20,4 @@ Tables: `listings` (one row per cleaned listing), `calendar` (listing × day ava
 | `09_review_seasonality.sql` | Peak months from historical reviews | Share-of-total and index windows |
 | `10_amenity_premium.sql` | Revenue with vs without key amenities (groups of 30+ only) | UNION ALL unpivot, RANK |
 | `11_price_sweet_spot.sql` | Which price quintile earns most per area? | NTILE(5) |
+| `12_area_summary.sql` | Median price and revenue, occupancy per area and city (feeds `app.py`) | ROW_NUMBER medians, UNION ALL roll-up |
