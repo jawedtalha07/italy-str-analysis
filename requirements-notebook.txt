@@ -1,0 +1,4 @@
+# Extra packages for notebooks/01_explore.ipynb (the pipeline and app need only requirements.txt)
+-r requirements.txt
+matplotlib==3.11.2
+jupyter==1.1.1

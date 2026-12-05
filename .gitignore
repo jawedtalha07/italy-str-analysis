@@ -6,6 +6,10 @@ data/clean/*
 data/powerbi/
 *.db
 *.sqlite
+*.db.tmp
+
+# Streamlit (never commit keys)
+.streamlit/secrets.toml
 
 # Python
 __pycache__/

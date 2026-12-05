@@ -3,7 +3,7 @@
 **Business question:** A property-management company wants to grow in Italy. Should it
 expand in Sicily or Bologna, which areas should it target, and how should it price?
 
-**Tools:** Python (pandas) · SQL (SQLite) · Power BI (DAX)
+**Tools:** Python (pandas) · SQL (SQLite) · Power BI (DAX) · Streamlit
 
 ## Key findings
 - **Bologna earns ~3× more per listing.** Median estimated revenue is €13.8k/year vs €4.2k
@@ -78,7 +78,7 @@ Inside Airbnb occupancy model; our estimates match Inside Airbnb's own `estimate
 ## How to run
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt   # + requirements-notebook.txt for the notebook
 python 01_download_data.py      # ~330 MB of raw files
 python 02_clean_data.py         # ~30 s
 python 03_load_sqlite.py        # ~1 min: builds data/italy_str.db and runs sql/

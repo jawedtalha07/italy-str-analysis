@@ -55,6 +55,10 @@ def build() -> None:
 
 def run_queries() -> None:
     RESULTS.mkdir(exist_ok=True)
+    for old in RESULTS.glob("*.csv"):  # drop results whose SQL file was renamed or deleted
+        if not (SQL_DIR / f"{old.stem}.sql").exists():
+            old.unlink()
+            print(f"  removed stale {old.name}")
     with closing(sqlite3.connect(DB)) as con:
         for path in sorted(SQL_DIR.glob("[0-9][0-9]_*.sql")):
             df = pd.read_sql_query(path.read_text(encoding="utf-8"), con)

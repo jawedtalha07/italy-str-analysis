@@ -41,7 +41,7 @@ def city_bars(df: pd.DataFrame, x: str, y: str, x_title: str | None, y_title: st
         else alt.Y(f"{x}:N", title=x_title, sort=x_sort, axis=alt.Axis(labelLimit=220))
     val = alt.Y(f"{y}:Q", title=y_title, axis=alt.Axis(format=y_format)) if not horizontal else \
         alt.X(f"{y}:Q", title=y_title, axis=alt.Axis(format=y_format))
-    shared = int(df.groupby(x)["city"].nunique().max()) > 1  # only group when a category has both cities
+    shared = df[x].duplicated().any()  # a category appears for both cities (one row per city and category)
     offset = {} if not shared else ({"xOffset": "city:N"} if not horizontal else {"yOffset": "city:N"})
     return (alt.Chart(df).mark_bar()
             .encode(cat, val, color=alt.Color("city:N", scale=CITY_COLORS, title=None),
@@ -64,7 +64,7 @@ tab_overview, tab_areas, tab_demand, tab_price, tab_hosts, tab_data = st.tabs(
 # ---------------------------------------------------------------- Overview
 with tab_overview:
     b, s = cities.loc["Bologna"], cities.loc["Sicily"]
-    st.subheader("Bologna earns about 3× more per listing")
+    st.subheader(f"Bologna earns about {b.median_revenue / s.median_revenue:.0f}× more per listing")
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Median revenue / listing / year", f"€{b.median_revenue:,.0f}",
               f"{b.median_revenue / s.median_revenue:.1f}× Sicily (€{s.median_revenue:,.0f})", delta_color="off", delta_arrow="off")
