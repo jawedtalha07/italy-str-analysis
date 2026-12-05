@@ -1,0 +1,11 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "include": ["*.py"],
+  "typeCheckingMode": "basic",
+  "//": "pandas type stubs reject valid calls (Series.map(dict), clip(upper=...), rename(str)); these four rules only produced false positives",
+  "reportAttributeAccessIssue": "none",
+  "reportArgumentType": "none",
+  "reportCallIssue": "none",
+  "reportReturnType": "none"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Italy STR",
+  "dataColors": ["#1F3A93", "#E8833A", "#7F8C8D", "#4BA3C3", "#C0392B", "#2ECC71", "#9B59B6", "#F1C40F"],
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{ "fontSize": 16, "bold": true, "fontColor": { "solid": { "color": "#222222" } } }],
+        "subTitle": [{ "show": false }],
+        "labels": [{ "fontSize": 13 }],
+        "categoryAxis": [{ "fontSize": 13 }],
+        "valueAxis": [{ "fontSize": 12 }],
+        "legend": [{ "fontSize": 13 }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "total": [{ "totals": false }]
+      }
+    }
+  }
+}

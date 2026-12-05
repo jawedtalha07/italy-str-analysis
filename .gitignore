@@ -1,0 +1,16 @@
+# Raw and cleaned data are large and can be re-downloaded: python 01_download_data.py
+data/raw/*
+data/clean/*
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+data/powerbi/
+*.db
+*.sqlite
+
+# Python
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

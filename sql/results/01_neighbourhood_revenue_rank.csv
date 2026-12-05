@@ -1,0 +1,113 @@
+city,area,neighbourhood,listings,avg_price,avg_occupancy,avg_revenue,median_revenue,revenue_rank
+Bologna,Porto - Saragozza,Porto - Saragozza,1212,213.0,0.305,22701.0,16470.0,1
+Bologna,Santo Stefano,Santo Stefano,1278,230.0,0.285,22368.0,15594.0,2
+Bologna,Navile,Navile,419,185.0,0.278,17444.0,12180.0,3
+Bologna,San Donato - San Vitale,San Donato - San Vitale,371,197.0,0.223,13822.0,8970.0,4
+Bologna,Borgo Panigale - Reno,Borgo Panigale - Reno,173,168.0,0.238,12716.0,8000.0,5
+Bologna,Savena,Savena,103,168.0,0.217,12199.0,5928.0,6
+Sicily,Messina,Taormina,897,232.0,0.227,17353.0,11220.0,1
+Sicily,Messina,Forza d'Agrò,37,97.0,0.336,10956.0,10200.0,2
+Sicily,Messina,Castelmola,55,204.0,0.253,14045.0,8586.0,3
+Sicily,Palermo,Cefalù,611,183.0,0.191,11812.0,7740.0,4
+Sicily,Palermo,Palermo,4778,138.0,0.232,10950.0,6592.0,5
+Sicily,Catania,Giarre,104,177.0,0.186,11734.0,6220.0,6
+Sicily,Catania,Santa Venerina,43,224.0,0.159,11661.0,6105.0,7
+Sicily,Catania,Piedimonte Etneo,64,231.0,0.146,10604.0,6057.0,8
+Sicily,Siracusa,Siracusa,2060,171.0,0.185,10362.0,6010.0,9
+Sicily,Catania,Trecastagni,44,206.0,0.166,9342.0,5918.0,10
+Sicily,Palermo,Santa Flavia,250,165.0,0.171,11097.0,5727.0,11
+Sicily,Palermo,Altavilla Milicia,74,273.0,0.131,11245.0,5514.0,12
+Sicily,Messina,Giardini-Naxos,507,148.0,0.175,8638.0,5376.0,13
+Sicily,Trapani,Castellammare del Golfo,914,198.0,0.145,9590.0,5227.0,14
+Sicily,Palermo,Pollina,40,224.0,0.141,11511.0,5152.0,15
+Sicily,Trapani,Favignana,327,170.0,0.141,7140.0,5104.0,16
+Sicily,Catania,Viagrande,31,233.0,0.13,8867.0,5076.0,17
+Sicily,Palermo,Cinisi,143,155.0,0.203,10264.0,5070.0,18
+Sicily,Catania,Catania,2564,113.0,0.228,8725.0,5053.0,19
+Sicily,Palermo,Carini,222,166.0,0.172,9593.0,4955.0,20
+Sicily,Trapani,Alcamo,245,187.0,0.124,8362.0,4864.0,21
+Sicily,Palermo,Partinico,108,296.0,0.107,11476.0,4720.0,22
+Sicily,Trapani,Valderice,95,149.0,0.138,6511.0,4590.0,23
+Sicily,Palermo,Collesano,44,232.0,0.142,13352.0,4300.0,24
+Sicily,Palermo,Capaci,72,131.0,0.157,6805.0,4263.0,25
+Sicily,Trapani,Erice,142,129.0,0.132,5531.0,4256.0,26
+Sicily,Ragusa,Scicli,350,215.0,0.111,7751.0,4242.0,27
+Sicily,Trapani,Custonaci,165,155.0,0.147,7385.0,4224.0,28
+Sicily,Siracusa,Augusta,231,216.0,0.121,8979.0,4206.0,29
+Sicily,Siracusa,Noto,770,201.0,0.123,8502.0,4200.0,30
+Sicily,Messina,Caronia,38,199.0,0.117,6994.0,4092.0,31
+Sicily,Ragusa,Ispica,195,247.0,0.079,6857.0,4044.0,32
+Sicily,Trapani,Pantelleria,199,194.0,0.093,5555.0,4020.0,33
+Sicily,Catania,Calatabiano,40,222.0,0.11,8261.0,4006.0,34
+Sicily,Trapani,San Vito Lo Capo,790,155.0,0.125,6443.0,3846.0,35
+Sicily,Messina,Malfa,87,175.0,0.088,5385.0,3840.0,36
+Sicily,Catania,Mascalucia,54,174.0,0.147,9414.0,3825.0,37
+Sicily,Catania,Riposto,100,153.0,0.146,8548.0,3812.0,38
+Sicily,Agrigento,Agrigento,535,111.0,0.203,7127.0,3780.0,39
+Sicily,Siracusa,Avola,441,174.0,0.122,6707.0,3780.0,39
+Sicily,Catania,Linguaglossa,45,141.0,0.163,6874.0,3768.0,41
+Sicily,Palermo,Trabia,77,221.0,0.113,9854.0,3696.0,42
+Sicily,Siracusa,Solarino,30,137.0,0.149,6373.0,3696.0,42
+Sicily,Catania,Fiumefreddo di Sicilia,47,162.0,0.152,6306.0,3600.0,44
+Sicily,Trapani,Trapani,673,110.0,0.157,5865.0,3600.0,44
+Sicily,Palermo,Campofelice di Roccella,160,158.0,0.114,6059.0,3523.0,46
+Sicily,Palermo,Lascari,66,132.0,0.175,7200.0,3510.0,47
+Sicily,Messina,Santa Marina Salina,45,217.0,0.082,6220.0,3472.0,48
+Sicily,Agrigento,Ribera,36,200.0,0.091,6711.0,3462.0,49
+Sicily,Messina,Lipari,597,158.0,0.11,5582.0,3460.0,50
+Sicily,Agrigento,Menfi,119,202.0,0.109,7395.0,3390.0,51
+Sicily,Palermo,Terrasini,236,169.0,0.108,6042.0,3360.0,52
+Sicily,Palermo,Isola delle Femmine,128,119.0,0.135,5192.0,3344.0,53
+Sicily,Messina,Letojanni,117,151.0,0.111,5936.0,3280.0,54
+Sicily,Catania,Acireale,266,160.0,0.148,10562.0,3279.0,55
+Sicily,Catania,Castiglione di Sicilia,45,184.0,0.116,6217.0,3240.0,56
+Sicily,Trapani,Castelvetrano,125,204.0,0.072,4351.0,3238.0,57
+Sicily,Catania,Nicolosi,57,116.0,0.141,5656.0,3213.0,58
+Sicily,Catania,Aci Castello,187,144.0,0.148,8651.0,3204.0,59
+Sicily,Agrigento,Sciacca,257,129.0,0.123,5444.0,3156.0,60
+Sicily,Catania,Zafferana Etnea,57,161.0,0.142,8114.0,3152.0,61
+Sicily,Enna,Enna,54,87.0,0.141,3566.0,3150.0,62
+Sicily,Messina,Santa Teresa di Riva,45,121.0,0.107,5889.0,3122.0,63
+Sicily,Palermo,Casteldaccia,47,160.0,0.111,6107.0,3120.0,64
+Sicily,Ragusa,Ragusa,579,170.0,0.12,6464.0,3120.0,64
+Sicily,Messina,Messina,201,121.0,0.14,5031.0,3096.0,66
+Sicily,Palermo,Monreale,66,145.0,0.126,6626.0,3069.0,67
+Sicily,Catania,Mascali,189,162.0,0.119,7058.0,3000.0,68
+Sicily,Messina,Milazzo,236,120.0,0.141,4843.0,2970.0,69
+Sicily,Agrigento,Lampedusa e Linosa,162,144.0,0.09,4311.0,2943.0,70
+Sicily,Agrigento,Siculiana,41,154.0,0.095,5084.0,2934.0,71
+Sicily,Agrigento,Porto Empedocle,99,126.0,0.16,6767.0,2890.0,72
+Sicily,Palermo,Castelbuono,70,106.0,0.145,5027.0,2884.0,73
+Sicily,Palermo,Trappeto,73,215.0,0.078,6403.0,2880.0,74
+Sicily,Ragusa,Modica,341,180.0,0.122,6458.0,2880.0,74
+Sicily,Ragusa,Vittoria,53,137.0,0.081,3669.0,2880.0,74
+Sicily,Ragusa,Chiaramonte Gulfi,30,296.0,0.069,5594.0,2878.0,77
+Sicily,Trapani,Salemi,31,175.0,0.086,3941.0,2822.0,78
+Sicily,Palermo,Bagheria,124,131.0,0.129,6089.0,2770.0,79
+Sicily,Messina,Capo d'Orlando,150,168.0,0.094,4979.0,2763.0,80
+Sicily,Palermo,Termini Imerese,46,135.0,0.123,6402.0,2754.0,81
+Sicily,Palermo,Balestrate,134,156.0,0.086,4588.0,2536.0,82
+Sicily,Trapani,Marsala,464,131.0,0.107,4270.0,2465.0,83
+Sicily,Trapani,Paceco,33,221.0,0.09,5656.0,2465.0,84
+Sicily,Palermo,Ustica,58,138.0,0.062,3178.0,2440.0,85
+Sicily,Siracusa,Portopalo di Capo Passero,61,127.0,0.079,3664.0,2394.0,86
+Sicily,Messina,Sant'Alessio Siculo,36,120.0,0.105,6008.0,2362.0,87
+Sicily,Ragusa,Pozzallo,114,160.0,0.074,4947.0,2346.0,88
+Sicily,Messina,Sant'Agata di Militello,39,115.0,0.097,4452.0,2304.0,89
+Sicily,Agrigento,Favara,30,129.0,0.089,4221.0,2275.0,90
+Sicily,Agrigento,Realmonte,94,127.0,0.101,3941.0,2244.0,91
+Sicily,Agrigento,Palma di Montechiaro,35,139.0,0.095,5402.0,2130.0,92
+Sicily,Messina,Gioiosa Marea,48,126.0,0.089,3837.0,2075.0,93
+Sicily,Ragusa,Santa Croce Camerina,83,178.0,0.067,4356.0,2040.0,94
+Sicily,Messina,Patti,47,139.0,0.084,4713.0,2016.0,95
+Sicily,Siracusa,Palazzolo Acreide,48,122.0,0.123,5791.0,1998.0,96
+Sicily,Siracusa,Pachino,217,155.0,0.076,4171.0,1989.0,97
+Sicily,Messina,Santo Stefano di Camastra,47,114.0,0.116,3798.0,1920.0,98
+Sicily,Enna,Piazza Armerina,62,93.0,0.129,3235.0,1890.0,99
+Sicily,Trapani,Calatafimi-Segesta,32,115.0,0.108,3754.0,1859.0,100
+Sicily,Trapani,Mazara del Vallo,117,114.0,0.097,2986.0,1818.0,101
+Sicily,Messina,Furnari,36,138.0,0.087,5289.0,1761.0,102
+Sicily,Caltanissetta,Caltanissetta,35,101.0,0.096,3056.0,1752.0,103
+Sicily,Catania,Caltagirone,67,136.0,0.102,4757.0,1632.0,104
+Sicily,Caltanissetta,Gela,55,122.0,0.065,3086.0,1527.0,105
+Sicily,Agrigento,Licata,63,94.0,0.089,2724.0,1440.0,106

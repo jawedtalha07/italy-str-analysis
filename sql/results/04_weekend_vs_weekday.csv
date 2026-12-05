@@ -1,0 +1,16 @@
+city,area,weekend_booked_pct,weekday_booked_pct,gap_pts,gap_rank
+Bologna,Savena,43.0,40.5,2.5,1
+Bologna,San Donato - San Vitale,50.8,48.3,2.5,2
+Bologna,Borgo Panigale - Reno,51.6,49.2,2.4,3
+Bologna,Santo Stefano,50.7,48.4,2.3,4
+Bologna,Porto - Saragozza,49.5,47.3,2.2,5
+Bologna,Navile,54.0,52.0,2.1,6
+Sicily,Catania,30.4,29.6,0.8,1
+Sicily,Palermo,32.5,31.9,0.7,2
+Sicily,Enna,21.1,20.5,0.6,3
+Sicily,Caltanissetta,30.1,29.8,0.3,4
+Sicily,Messina,39.7,39.7,0.1,5
+Sicily,Siracusa,37.0,37.0,0.0,6
+Sicily,Agrigento,36.0,36.0,0.0,7
+Sicily,Ragusa,35.1,35.1,-0.0,8
+Sicily,Trapani,42.8,42.8,-0.0,9

@@ -1,0 +1,61 @@
+city,area,price_quintile,listings,price_from,price_to,avg_occupancy,avg_revenue,revenue_rank_in_area
+Bologna,Borgo Panigale - Reno,1,23,75.0,103.0,0.282,9176.0,4
+Bologna,Borgo Panigale - Reno,2,23,103.0,124.0,0.208,8839.0,5
+Bologna,Borgo Panigale - Reno,3,22,126.0,155.0,0.228,11771.0,3
+Bologna,Borgo Panigale - Reno,4,22,159.0,197.0,0.193,12454.0,2
+Bologna,Borgo Panigale - Reno,5,22,199.0,656.0,0.201,18766.0,1
+Bologna,Navile,1,46,63.0,114.0,0.329,11982.0,5
+Bologna,Navile,2,46,116.0,139.0,0.261,12262.0,4
+Bologna,Navile,3,46,139.0,180.0,0.284,15966.0,3
+Bologna,Navile,4,46,180.0,230.0,0.229,16791.0,2
+Bologna,Navile,5,46,232.0,673.0,0.212,26974.0,1
+Bologna,Porto - Saragozza,1,147,71.0,130.0,0.345,14135.0,5
+Bologna,Porto - Saragozza,2,147,130.0,159.0,0.317,16861.0,4
+Bologna,Porto - Saragozza,3,147,159.0,188.0,0.319,20254.0,3
+Bologna,Porto - Saragozza,4,147,188.0,242.0,0.303,23493.0,2
+Bologna,Porto - Saragozza,5,147,243.0,741.0,0.281,33350.0,1
+Bologna,San Donato - San Vitale,1,42,49.0,110.0,0.36,11980.0,3
+Bologna,San Donato - San Vitale,2,41,111.0,135.0,0.228,10051.0,5
+Bologna,San Donato - San Vitale,3,41,135.0,162.0,0.194,10349.0,4
+Bologna,San Donato - San Vitale,4,41,163.0,222.0,0.197,13528.0,2
+Bologna,San Donato - San Vitale,5,41,224.0,741.0,0.199,24268.0,1
+Bologna,Santo Stefano,1,154,79.0,140.0,0.371,16101.0,5
+Bologna,Santo Stefano,2,154,140.0,171.0,0.312,17781.0,4
+Bologna,Santo Stefano,3,154,172.0,204.0,0.305,20745.0,3
+Bologna,Santo Stefano,4,154,205.0,257.0,0.268,22469.0,2
+Bologna,Santo Stefano,5,153,257.0,741.0,0.224,28982.0,1
+Sicily,Agrigento,1,160,24.0,70.0,0.189,3923.0,4
+Sicily,Agrigento,2,159,70.0,89.0,0.132,3805.0,5
+Sicily,Agrigento,3,159,89.0,109.0,0.123,4499.0,3
+Sicily,Agrigento,4,159,109.0,143.0,0.123,5522.0,2
+Sicily,Agrigento,5,159,143.0,848.0,0.112,8611.0,1
+Sicily,Catania,1,461,33.0,72.0,0.234,5235.0,5
+Sicily,Catania,2,461,72.0,87.0,0.22,6362.0,4
+Sicily,Catania,3,461,87.0,103.0,0.215,7381.0,3
+Sicily,Catania,4,461,103.0,130.0,0.18,7534.0,2
+Sicily,Catania,5,460,130.0,848.0,0.175,12564.0,1
+Sicily,Messina,1,410,32.0,84.0,0.149,3617.0,5
+Sicily,Messina,2,410,84.0,108.0,0.149,5229.0,4
+Sicily,Messina,3,410,108.0,134.0,0.155,6856.0,3
+Sicily,Messina,4,410,134.0,178.0,0.149,8334.0,2
+Sicily,Messina,5,409,178.0,848.0,0.179,17138.0,1
+Sicily,Palermo,1,862,28.0,82.0,0.276,6960.0,5
+Sicily,Palermo,2,862,83.0,100.0,0.221,7303.0,4
+Sicily,Palermo,3,862,100.0,120.0,0.213,8525.0,3
+Sicily,Palermo,4,861,120.0,150.0,0.205,10014.0,2
+Sicily,Palermo,5,861,150.0,848.0,0.194,15500.0,1
+Sicily,Ragusa,1,164,16.0,73.0,0.151,3436.0,5
+Sicily,Ragusa,2,164,74.0,93.0,0.136,4100.0,4
+Sicily,Ragusa,3,164,93.0,116.0,0.11,4160.0,3
+Sicily,Ragusa,4,164,116.0,149.0,0.108,5160.0,2
+Sicily,Ragusa,5,164,149.0,848.0,0.12,9072.0,1
+Sicily,Siracusa,1,449,23.0,83.0,0.208,5266.0,5
+Sicily,Siracusa,2,449,83.0,103.0,0.166,5646.0,4
+Sicily,Siracusa,3,448,103.0,126.0,0.147,6118.0,3
+Sicily,Siracusa,4,448,126.0,170.0,0.155,8154.0,2
+Sicily,Siracusa,5,448,170.0,848.0,0.153,13759.0,1
+Sicily,Trapani,1,423,20.0,75.0,0.163,3670.0,5
+Sicily,Trapani,2,422,75.0,95.0,0.145,4487.0,4
+Sicily,Trapani,3,422,95.0,117.0,0.138,5326.0,3
+Sicily,Trapani,4,422,117.0,152.0,0.114,5569.0,2
+Sicily,Trapani,5,422,152.0,848.0,0.116,9107.0,1

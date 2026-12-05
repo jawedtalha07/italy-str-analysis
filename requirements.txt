@@ -1,0 +1,6 @@
+# Versions the pipeline was last run and checked with (Python 3.12)
+pandas==3.1.2
+numpy==2.5.5
+requests==2.34.2
+matplotlib==3.11.2
+jupyter==1.1.1

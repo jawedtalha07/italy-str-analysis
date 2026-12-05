@@ -1,0 +1,18 @@
+city,area,listings,multi_host_share_pct,pro_host_share_pct,multi_host_revenue_share_pct,hosts,listings_per_host
+Bologna,(all),3556,68.8,32.1,64.7,1656,2.15
+Bologna,Santo Stefano,1278,69.8,33.6,65.4,646,1.98
+Bologna,Porto - Saragozza,1212,71.4,36.6,65.6,600,2.02
+Bologna,Navile,419,69.2,35.1,66.4,219,1.91
+Bologna,San Donato - San Vitale,371,63.6,19.1,60.9,240,1.55
+Bologna,Borgo Panigale - Reno,173,57.8,19.1,51.5,117,1.48
+Bologna,Savena,103,62.1,17.5,54.7,72,1.43
+Sicily,(all),28434,64.7,14.6,60.4,16748,1.7
+Sicily,Palermo,7901,63.8,15.7,58.5,4719,1.67
+Sicily,Trapani,4455,68.3,15.8,64.8,2593,1.72
+Sicily,Catania,4427,61.7,10.8,60.2,2787,1.59
+Sicily,Siracusa,4005,64.0,17.0,59.9,2431,1.65
+Sicily,Messina,3816,64.7,13.2,60.0,2334,1.63
+Sicily,Ragusa,1785,68.2,20.7,66.1,1031,1.73
+Sicily,Agrigento,1689,64.5,7.3,60.9,1092,1.55
+Sicily,Enna,193,64.2,10.4,53.1,125,1.54
+Sicily,Caltanissetta,163,66.3,8.0,43.9,110,1.48

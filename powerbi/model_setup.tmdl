@@ -1,0 +1,221 @@
+createOrReplace
+
+	relationship AutoDetected_ac6a7f61-5dde-4d61-ae36-f3142f77dd49
+		fromColumn: fact_listings.area_key
+		toColumn: dim_area.area_key
+
+	relationship AutoDetected_500c7d29-069f-447b-9d17-01422919a6b1
+		fromColumn: fact_calendar_daily.area_key
+		toColumn: dim_area.area_key
+
+	relationship AutoDetected_1310a142-04ce-47e3-b15d-8dce7ef34a94
+		fromColumn: fact_reviews_monthly.area_key
+		toColumn: dim_area.area_key
+
+	relationship rel_calendar_date
+		fromColumn: fact_calendar_daily.date
+		toColumn: dim_date.date
+
+	relationship rel_reviews_date
+		fromColumn: fact_reviews_monthly.month_start
+		toColumn: dim_date.date
+
+	ref table fact_listings
+
+		measure 'Listings' = COUNTROWS ( fact_listings )
+			formatString: #,0
+			displayFolder: Market
+
+		measure 'Median Price' = MEDIAN ( fact_listings[price] )
+			formatString: \€#,0
+			displayFolder: Market
+
+		measure 'Avg Occupancy' = AVERAGE ( fact_listings[est_occupancy_rate] )
+			formatString: 0.0%
+			displayFolder: Market
+
+		measure 'Median Revenue' = MEDIAN ( fact_listings[est_annual_revenue] )
+			formatString: \€#,0
+			displayFolder: Market
+
+		measure 'Avg Revenue' = AVERAGE ( fact_listings[est_annual_revenue] )
+			formatString: \€#,0
+			displayFolder: Market
+
+		measure 'Avg Rating' = AVERAGE ( fact_listings[review_scores_rating] )
+			formatString: 0.00
+			displayFolder: Market
+
+		measure 'Revenue Multiple' = DIVIDE ( CALCULATE ( [Median Revenue], dim_area[city] = "Bologna" ), CALCULATE ( [Median Revenue], dim_area[city] = "Sicily" ) )
+			formatString: 0.0\×
+			displayFolder: Bologna vs Sicily
+
+		measure 'Price Multiple' = DIVIDE ( CALCULATE ( [Median Price], dim_area[city] = "Bologna" ), CALCULATE ( [Median Price], dim_area[city] = "Sicily" ) )
+			formatString: 0.0\×
+			displayFolder: Bologna vs Sicily
+
+		measure 'Occupancy Multiple' = DIVIDE ( CALCULATE ( [Avg Occupancy], dim_area[city] = "Bologna" ), CALCULATE ( [Avg Occupancy], dim_area[city] = "Sicily" ) )
+			formatString: 0.0\×
+			displayFolder: Bologna vs Sicily
+
+		measure 'Avg Revenue (2-4 guest homes)' = CALCULATE ( [Avg Revenue], fact_listings[room_type] = "Entire home/apt", fact_listings[accommodates] >= 2, fact_listings[accommodates] <= 4 )
+			formatString: \€#,0
+			displayFolder: Pricing
+
+		measure 'Avg Occupancy (2-4 guest homes)' = CALCULATE ( [Avg Occupancy], fact_listings[room_type] = "Entire home/apt", fact_listings[accommodates] >= 2, fact_listings[accommodates] <= 4 )
+			formatString: 0.0%
+			displayFolder: Pricing
+
+		measure 'Amenity Revenue Premium' = VAR a = SELECTEDVALUE ( Amenity[Amenity] ) VAR homes = ADDCOLUMNS ( FILTER ( fact_listings, fact_listings[room_type] = "Entire home/apt" ), "@has", SWITCH ( a, "Air conditioning", fact_listings[has_air_conditioning], "Pool", fact_listings[has_pool], "Free parking", fact_listings[has_free_parking], "Sea view / beach", fact_listings[has_sea_view], "Self check-in", fact_listings[has_self_checkin], "Workspace", fact_listings[has_workspace], "Outdoor space", fact_listings[has_outdoor_space], "Washer", fact_listings[has_washer] ) ) VAR withIt = FILTER ( homes, [@has] ) VAR withoutIt = FILTER ( homes, NOT [@has] ) RETURN IF ( COUNTROWS ( withIt ) >= 30 && COUNTROWS ( withoutIt ) >= 30, DIVIDE ( AVERAGEX ( withIt, fact_listings[est_annual_revenue] ), AVERAGEX ( withoutIt, fact_listings[est_annual_revenue] ) ) - 1 )
+			formatString: +0%;-0%;0%
+			displayFolder: Pricing
+
+		measure 'Hosts' = DISTINCTCOUNT ( fact_listings[host_id] )
+			formatString: #,0
+			displayFolder: Hosts
+
+		measure 'Multi-host Share' = DIVIDE ( CALCULATE ( [Listings], fact_listings[is_multi_host] = TRUE () ), [Listings] )
+			formatString: 0.0%
+			displayFolder: Hosts
+
+		measure 'Pro Host Share' = DIVIDE ( CALCULATE ( [Listings], fact_listings[host_type] = "Professional (10+)" ), [Listings] )
+			formatString: 0.0%
+			displayFolder: Hosts
+
+		/// Share of listings run by the 10 biggest hosts; ties broken by revenue (as sql/03), then host id
+		measure 'Top 10 Host Share' = VAR Hosts_ = ADDCOLUMNS ( VALUES ( fact_listings[host_id] ), "@listings", [Listings], "@revenue", CALCULATE ( SUM ( fact_listings[est_annual_revenue] ) ) ) VAR TopHosts = TOPN ( 10, Hosts_, [@listings], DESC, [@revenue], DESC, fact_listings[host_id], ASC ) RETURN DIVIDE ( CALCULATE ( [Listings], KEEPFILTERS ( SELECTCOLUMNS ( TopHosts, "host_id", fact_listings[host_id] ) ) ), [Listings] )
+			formatString: 0.0%
+			displayFolder: Hosts
+
+		column city
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: city
+
+		column area
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: area
+
+		column area_key
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: area_key
+
+		column price_band = SWITCH ( TRUE (), fact_listings[price] < 100, "Under €100", fact_listings[price] < 150, "€100-149", fact_listings[price] < 200, "€150-199", fact_listings[price] < 250, "€200-249", "€250+" )
+			dataType: string
+			summarizeBy: none
+			sortByColumn: price_band_order
+
+		column price_band_order = SWITCH ( TRUE (), fact_listings[price] < 100, 1, fact_listings[price] < 150, 2, fact_listings[price] < 200, 3, fact_listings[price] < 250, 4, 5 )
+			dataType: int64
+			isHidden
+			summarizeBy: none
+
+		column rating_band_order = VAR r = fact_listings[review_scores_rating] RETURN SWITCH ( TRUE (), ISBLANK ( r ), 6, r < 4.5, 1, r < 4.7, 2, r < 4.85, 3, r < 4.95, 4, 5 )
+			dataType: int64
+			isHidden
+			summarizeBy: none
+
+		column rating_band
+			dataType: string
+			summarizeBy: none
+			sourceColumn: rating_band
+			sortByColumn: rating_band_order
+
+	table Amenity
+
+		column Amenity
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Amenity]
+
+		partition Amenity = calculated
+			mode: import
+			source = DATATABLE ( "Amenity", STRING, { { "Air conditioning" }, { "Pool" }, { "Free parking" }, { "Sea view / beach" }, { "Self check-in" }, { "Workspace" }, { "Outdoor space" }, { "Washer" } } )
+
+	ref table fact_calendar_daily
+
+		measure 'Booked Share' = DIVIDE ( SUM ( fact_calendar_daily[booked_nights] ), SUM ( fact_calendar_daily[listing_nights] ) )
+			formatString: 0.0%
+			displayFolder: Calendar
+
+		measure 'Booked Share (Full Months)' = CALCULATE ( [Booked Share], fact_calendar_daily[is_full_month] = TRUE () )
+			formatString: 0.0%
+			displayFolder: Calendar
+
+		measure 'Weekend Booked Share' = CALCULATE ( [Booked Share], fact_calendar_daily[day_type] = "Weekend" )
+			formatString: 0.0%
+			displayFolder: Calendar
+
+		measure 'Weekday Booked Share' = CALCULATE ( [Booked Share], fact_calendar_daily[day_type] = "Weekday" )
+			formatString: 0.0%
+			displayFolder: Calendar
+
+		measure 'Weekend Gap (pts)' = ( [Weekend Booked Share] - [Weekday Booked Share] ) * 100
+			formatString: 0.0
+			displayFolder: Calendar
+
+		column city
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: city
+
+		column area
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: area
+
+		column area_key
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: area_key
+
+	ref table fact_reviews_monthly
+
+		measure 'Review Count' = SUM ( fact_reviews_monthly[reviews] )
+			formatString: #,0
+			displayFolder: Seasonality
+
+		/// Share of the city's 2023-2025 reviews left in this calendar month (same window as sql/09; update the years with each new snapshot)
+		measure 'Review Share of Year' = VAR Month_ = CALCULATE ( [Review Count], dim_date[year] >= 2023, dim_date[year] <= 2025 ) VAR Year_ = CALCULATE ( [Review Count], dim_date[year] >= 2023, dim_date[year] <= 2025, REMOVEFILTERS ( dim_date[month_num], dim_date[month_name] ) ) RETURN DIVIDE ( Month_, Year_ )
+			formatString: 0.0%
+			displayFolder: Seasonality
+
+		/// Reviews in this month vs the average month, 2023-2025 (1.0 = average; update the years with each new snapshot)
+		measure 'Seasonality Index' = VAR Month_ = CALCULATE ( [Review Count], dim_date[year] >= 2023, dim_date[year] <= 2025 ) VAR MonthlyAvg = DIVIDE ( CALCULATE ( [Review Count], dim_date[year] >= 2023, dim_date[year] <= 2025, REMOVEFILTERS ( dim_date[month_num], dim_date[month_name] ) ), 12 ) RETURN DIVIDE ( Month_, MonthlyAvg )
+			formatString: 0.00
+			displayFolder: Seasonality
+
+		column city
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: city
+
+		column area
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: area
+
+		column area_key
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: area_key
+
+	ref table dim_date
+
+		column month_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: month_name
+			sortByColumn: month_num
+

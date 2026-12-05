@@ -1,0 +1,16 @@
+city,area,entire_listings,private_listings,entire_avg_price,private_avg_price,price_gap_eur,price_gap_pct,entire_avg_revenue,private_avg_revenue
+Bologna,Savena,81,22,188.0,94.0,94.0,100.5,13869.0,6049.0
+Bologna,Navile,311,108,203.0,135.0,68.0,50.2,17492.0,17309.0
+Bologna,Borgo Panigale - Reno,140,33,179.0,121.0,57.0,47.2,12646.0,13012.0
+Bologna,Santo Stefano,1088,190,241.0,166.0,75.0,44.9,23950.0,13305.0
+Bologna,Porto - Saragozza,1019,193,224.0,156.0,68.0,43.8,24347.0,14011.0
+Bologna,San Donato - San Vitale,279,92,205.0,173.0,32.0,18.3,14862.0,10668.0
+Sicily,Ragusa,1579,206,201.0,108.0,93.0,86.2,6814.0,3254.0
+Sicily,Enna,117,76,138.0,75.0,63.0,83.3,5508.0,2212.0
+Sicily,Siracusa,3587,418,186.0,105.0,81.0,77.7,9294.0,4548.0
+Sicily,Trapani,3797,658,169.0,103.0,65.0,63.1,6925.0,5080.0
+Sicily,Catania,3675,752,144.0,89.0,54.0,61.1,9036.0,6336.0
+Sicily,Palermo,6630,1271,160.0,101.0,59.0,57.9,10762.0,5662.0
+Sicily,Agrigento,1312,377,142.0,90.0,52.0,57.5,6015.0,4419.0
+Sicily,Messina,3192,624,177.0,117.0,60.0,50.7,9034.0,6895.0
+Sicily,Caltanissetta,119,44,109.0,91.0,18.0,19.7,3489.0,1746.0
