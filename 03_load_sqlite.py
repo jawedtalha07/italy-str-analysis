@@ -57,7 +57,7 @@ def run_queries() -> None:
     RESULTS.mkdir(exist_ok=True)
     with closing(sqlite3.connect(DB)) as con:
         for path in sorted(SQL_DIR.glob("[0-9][0-9]_*.sql")):
-            df = pd.read_sql_query(path.read_text(), con)
+            df = pd.read_sql_query(path.read_text(encoding="utf-8"), con)
             df.to_csv(RESULTS / f"{path.stem}.csv", index=False)
             print(f"  {path.name:38s} {len(df):>5} rows")
 

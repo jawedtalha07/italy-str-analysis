@@ -222,7 +222,7 @@ def write_log() -> None:
         "Estimated annual revenue = capped price × occupied nights.",
         "",
     ]
-    (ROOT / "cleaning_log.md").write_text("\n".join(lines))
+    (ROOT / "cleaning_log.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def main() -> None:

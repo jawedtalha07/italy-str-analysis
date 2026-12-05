@@ -20,7 +20,7 @@ agg AS (
 SELECT city, area,
        ROUND(100 * weekend_booked, 1) AS weekend_booked_pct,
        ROUND(100 * weekday_booked, 1) AS weekday_booked_pct,
-       ROUND(100 * (weekend_booked - weekday_booked), 1) AS gap_pts,
+       ROUND(100 * (weekend_booked - weekday_booked), 1) + 0.0 AS gap_pts,  -- + 0.0 turns -0.0 into 0.0
        RANK() OVER (PARTITION BY city ORDER BY weekend_booked - weekday_booked DESC) AS gap_rank
 FROM agg
 ORDER BY city, gap_rank;

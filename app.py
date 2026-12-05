@@ -3,6 +3,8 @@
 Reads only sql/results/*.csv (committed, ~70 KB), so it runs anywhere without the raw data.
 Run locally:  streamlit run app.py
 """
+import io
+import zipfile
 from pathlib import Path
 
 import altair as alt
@@ -10,7 +12,9 @@ import pandas as pd
 import streamlit as st
 
 RESULTS = Path(__file__).resolve().parent / "sql" / "results"
-CITY_COLORS = alt.Scale(domain=["Bologna", "Sicily"], range=["#1F3A93", "#E8833A"])
+# lighter than the Power BI navy so both read well on the dark theme (.streamlit/config.toml)
+BOLOGNA, SICILY = "#6D8FF2", "#F0913F"
+CITY_COLORS = alt.Scale(domain=["Bologna", "Sicily"], range=[BOLOGNA, SICILY])
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 st.set_page_config(page_title="Italy STR: Sicily vs Bologna", page_icon="🏠", layout="wide")
@@ -21,14 +25,24 @@ def load(name: str) -> pd.DataFrame:
     return pd.read_csv(RESULTS / f"{name}.csv")
 
 
+@st.cache_data
+def results_zip() -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(RESULTS.glob("*.csv")):
+            z.write(f, f.name)
+    return buf.getvalue()
+
+
 def city_bars(df: pd.DataFrame, x: str, y: str, x_title: str | None, y_title: str, y_format: str,
               x_sort=None, horizontal: bool = False) -> alt.Chart:
     """Bars coloured by city, grouped side by side when both cities share a category."""
     cat = alt.X(f"{x}:N", title=x_title, sort=x_sort, axis=alt.Axis(labelAngle=0, labelLimit=140)) if not horizontal \
-        else alt.Y(f"{x}:N", title=x_title, sort=x_sort)
+        else alt.Y(f"{x}:N", title=x_title, sort=x_sort, axis=alt.Axis(labelLimit=220))
     val = alt.Y(f"{y}:Q", title=y_title, axis=alt.Axis(format=y_format)) if not horizontal else \
         alt.X(f"{y}:Q", title=y_title, axis=alt.Axis(format=y_format))
-    offset = {} if x == "city" else ({"xOffset": "city:N"} if not horizontal else {"yOffset": "city:N"})
+    shared = int(df.groupby(x)["city"].nunique().max()) > 1  # only group when a category has both cities
+    offset = {} if not shared else ({"xOffset": "city:N"} if not horizontal else {"yOffset": "city:N"})
     return (alt.Chart(df).mark_bar()
             .encode(cat, val, color=alt.Color("city:N", scale=CITY_COLORS, title=None),
                     tooltip=["city", x, alt.Tooltip(f"{y}:Q", format=y_format)], **offset)
@@ -44,8 +58,8 @@ st.caption("Short-term rental market analysis from Inside Airbnb snapshots (Sici
            "Bologna 19 Sep 2026). Active listings only. Occupancy and revenue are estimates from "
            "reviews, not real bookings.")
 
-tab_overview, tab_areas, tab_demand, tab_price, tab_hosts = st.tabs(
-    ["Overview", "Areas", "Seasonality & demand", "How to price", "Hosts"])
+tab_overview, tab_areas, tab_demand, tab_price, tab_hosts, tab_data = st.tabs(
+    ["Overview", "Areas", "Seasonality & demand", "How to price", "Hosts", "Data (CSV)"])
 
 # ---------------------------------------------------------------- Overview
 with tab_overview:
@@ -67,7 +81,7 @@ with tab_overview:
                                                 ("avg_occupancy", "Avg estimated occupancy", ".0%")]):
         d = long[long["variable"] == metric]
         col.altair_chart(city_bars(d, "city", "value", None, title, fmt).properties(height=260),
-                         use_container_width=True)
+                         width="stretch")
     st.info("**Recommendation:** expand in Bologna, starting in the historic centre "
             "(Porto–Saragozza and Santo Stefano). Demand there holds up all year, while Sicily is a "
             "summer market.")
@@ -83,7 +97,7 @@ with tab_areas:
                      alt.Color("city:N", scale=CITY_COLORS, title=None),
                      tooltip=["city", "area", alt.Tooltip("median_revenue:Q", format=",.0f"), "listings"])
              .properties(height=max(220, 28 * len(d))))
-    st.altair_chart(chart, use_container_width=True)
+    st.altair_chart(chart, width="stretch")
     st.caption("Areas are Bologna's quartieri and Sicily's provinces.")
 
     hosts = load("05_host_concentration")
@@ -93,7 +107,7 @@ with tab_areas:
              .sort_values("median_revenue", ascending=False)
              .assign(avg_occupancy=lambda x: x["avg_occupancy"] * 100))  # fraction -> % for display
     st.subheader("Area scorecard")
-    st.dataframe(card, hide_index=True, use_container_width=True, column_config={
+    st.dataframe(card, hide_index=True, width="stretch", column_config={
         "city": "City", "area": "Area", "listings": st.column_config.NumberColumn("Listings", format="%d"),
         "median_price": st.column_config.NumberColumn("Median price", format="euro"),
         "avg_occupancy": st.column_config.NumberColumn("Occupancy", format="%.1f%%"),
@@ -114,7 +128,7 @@ with tab_demand:
                 alt.Y("share_of_year_pct:Q", title="Share of the year's reviews (%)"),
                 alt.Color("city:N", scale=CITY_COLORS, title=None),
                 tooltip=["city", "month", "share_of_year_pct", "seasonality_index"])
-        .properties(height=320), use_container_width=True)
+        .properties(height=320), width="stretch")
     st.caption("Reviews left in each calendar month, 2023–2025. A review usually follows a stay within days.")
 
     cal = load("08_seasonality")
@@ -123,14 +137,14 @@ with tab_demand:
         alt.Chart(cal).mark_line(point=True)
         .encode(alt.X("month:N", title=None), alt.Y("booked_pct:Q", title="Nights unavailable (%)"),
                 alt.Color("city:N", scale=CITY_COLORS, title=None), tooltip=["city", "month", "booked_pct"])
-        .properties(height=300), use_container_width=True)
+        .properties(height=300), width="stretch")
     st.caption("Unavailable = booked or blocked by the host, so it overstates demand. Full months only. "
                "Far-off months fill up later, so compare cities, not months.")
 
     wk = load("04_weekend_vs_weekday")
     st.subheader("Weekends are only slightly busier")
     st.altair_chart(city_bars(wk, "area", "gap_pts", None, "Weekend minus weekday (points)", ".1f",
-                              x_sort="-y"), use_container_width=True)
+                              x_sort="-x", horizontal=True).properties(height=420), width="stretch")
 
 # ---------------------------------------------------------------- Pricing
 with tab_price:
@@ -143,14 +157,14 @@ with tab_price:
     q["band"] = "Q" + q["price_quintile"].astype(str) + ": €" + q["price_from"].astype(int).astype(str) + \
         "–" + q["price_to"].astype(int).astype(str)
     base = alt.Chart(q).encode(alt.X("band:N", title="Price fifth (€ per night)", sort=list(q["band"])))
-    c1.altair_chart(base.mark_bar(color="#1F3A93").encode(
+    c1.altair_chart(base.mark_bar(color=BOLOGNA).encode(
         alt.Y("avg_revenue:Q", title="Avg estimated revenue (€/year)", axis=alt.Axis(format=",.0f")),
         tooltip=["band", alt.Tooltip("avg_revenue:Q", format=",.0f"), "listings"]).properties(height=300),
-        use_container_width=True)
-    c2.altair_chart(base.mark_bar(color="#E8833A").encode(
+        width="stretch")
+    c2.altair_chart(base.mark_bar(color=SICILY).encode(
         alt.Y("avg_occupancy:Q", title="Avg estimated occupancy", axis=alt.Axis(format=".0%")),
         tooltip=["band", alt.Tooltip("avg_occupancy:Q", format=".1%"), "listings"]).properties(height=300),
-        use_container_width=True)
+        width="stretch")
     st.caption("Higher price fifths earn more while occupancy barely moves. This shows where top earners "
                "price today, not that raising a price raises revenue: revenue = price × review-based "
                "nights, and pricier homes may simply be better homes.")
@@ -160,14 +174,14 @@ with tab_price:
     st.subheader("Revenue by guest rating")
     st.altair_chart(city_bars(rating, "rating_band", "avg_revenue", "Rating band", "Avg estimated revenue (€/year)",
                               ",.0f", x_sort=["<4.5", "4.5-4.7", "4.7-4.85", "4.85-4.95", "4.95-5"]),
-                    use_container_width=True)
+                    width="stretch")
     st.caption("Correlation, partly built into the method: busier listings collect more reviews, which raises "
                "both their estimated revenue and the stability of their rating.")
 
     am = load("10_amenity_premium")
     st.subheader("Revenue gap: entire homes with vs without each amenity")
     st.altair_chart(city_bars(am, "amenity", "revenue_premium_pct", None, "Revenue gap (%)", ".0f",
-                              x_sort="-x", horizontal=True).properties(height=380), use_container_width=True)
+                              x_sort="-x", horizontal=True).properties(height=380), width="stretch")
     st.caption("Correlation, not cause (pools come with bigger villas). Groups under 30 homes are not shown.")
 
 # ---------------------------------------------------------------- Hosts
@@ -187,10 +201,33 @@ with tab_hosts:
     pick = st.radio("City", ["Bologna", "Sicily"], horizontal=True, key="hosts_city")
     st.dataframe(top[top["city"] == pick][["host_rank", "host_name", "listings", "listing_share_pct",
                                            "cumulative_share_pct"]],
-                 hide_index=True, use_container_width=True, column_config={
+                 hide_index=True, width="stretch", column_config={
                      "host_rank": "Rank", "host_name": "Host", "listings": "Listings",
                      "listing_share_pct": st.column_config.NumberColumn("Share %", format="%.2f"),
                      "cumulative_share_pct": st.column_config.NumberColumn("Cumulative %", format="%.2f")})
+
+# ---------------------------------------------------------------- Data (CSV)
+with tab_data:
+    st.subheader("Download the analysis results")
+    st.caption("Each file is the output of one SQL query in sql/ (one business question per file). "
+               "Active listings only; occupancy and revenue are review-based estimates.")
+    # descriptions come from the table in sql/README.md, so they stay in one place
+    # (blank descriptions rather than a crash if the README or its table changes)
+    readme_path = RESULTS.parent / "README.md"
+    readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
+    about = {line.split("`")[1].removesuffix(".sql"): line.split("|")[2].strip()
+             for line in readme.splitlines() if line.startswith("| `") and line.count("|") >= 3}
+    files = sorted(RESULTS.glob("*.csv"))
+
+    st.download_button(f"Download all {len(files)} files (.zip)", results_zip(),
+                       file_name="italy_str_results.zip", mime="application/zip", type="primary")
+
+    for f in files:
+        df = load(f.stem)
+        with st.expander(f"**{f.name}** · {about.get(f.stem, '')} · {len(df):,} rows"):
+            st.dataframe(df, hide_index=True, width="stretch", height=min(400, 38 + 35 * len(df)))
+            st.download_button(f"Download {f.name}", f.read_bytes(), file_name=f.name,
+                               mime="text/csv", key=f"dl_{f.stem}")
 
 st.divider()
 st.caption("Data: [Inside Airbnb](https://insideairbnb.com), CC BY 4.0. Method and limitations: see the "

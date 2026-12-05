@@ -44,7 +44,8 @@ load the four `data/powerbi/` tables and `dim_date`, then paste the TMDL file in
 Apply. `powerbi/theme.json` holds the colours. There is no `.pbix`, PDF export or screenshot in the repo yet.
 
 ## Streamlit app
-`app.py` is an interactive web version of the dashboard (overview, areas, seasonality, pricing, hosts).
+`app.py` is an interactive web version of the dashboard (overview, areas, seasonality, pricing, hosts,
+CSV downloads), live at https://italy-str-analysis.streamlit.app.
 It reads only `sql/results/`, so it runs without downloading the raw data:
 
 ```bash
